@@ -1,5 +1,5 @@
 # ─── Stage 1 : build TypeScript ────────────────────────────────────────────
-FROM node:22-slim AS builder
+FROM node:22-trixie-slim AS builder
 
 WORKDIR /app
 COPY package*.json ./
@@ -13,7 +13,7 @@ COPY src/ ./src/
 RUN npm run build
 
 # ─── Stage 2 : image de production ─────────────────────────────────────────
-FROM node:22-slim AS runner
+FROM node:22-trixie-slim AS runner
 
 # Le module QEMU pilote le libvirtd de l'hote via le socket monte (voir
 # volumes Coolify) : virsh/qemu-img/genisoimage doivent exister dans l'image,
@@ -49,7 +49,7 @@ ENV NODE_ENV=production
 # Sans TZ, le conteneur tourne en UTC : toutes les dates affichees par la
 # console (tentatives de connexion, sauvegardes, journaux) apparaissaient
 # deux heures avant l'heure reelle du serveur. tzdata est deja dans l'image
-# de base node:22-slim, il n'y a que la variable a poser.
+# de base node:22-trixie-slim, il n'y a que la variable a poser.
 ENV TZ=Europe/Paris
 
 EXPOSE 3000
