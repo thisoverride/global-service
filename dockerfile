@@ -52,6 +52,10 @@ ENV NODE_ENV=production
 # de base node:22-trixie-slim, il n'y a que la variable a poser.
 ENV TZ=Europe/Paris
 
+# npm, npx et corepack ne servent plus une fois l'image construite, et
+# embarquent leurs propres failles : ils sont retires de l'image finale.
+RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack \
+      /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack
 EXPOSE 3000
 
 CMD ["node", "build/main.js"]
